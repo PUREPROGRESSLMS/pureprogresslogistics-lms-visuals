@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Modes Comparison Matrix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 32px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .legend-box.advantage { background-color: #d4edda; }
+        .legend-box.moderate { background-color: #fff3cd; }
+        .legend-box.limitation { background-color: #f8d7da; }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .matrix-table thead {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+
+        .matrix-table th {
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .matrix-table th:first-child {
+            border-top-left-radius: 12px;
+            width: 120px;
+        }
+
+        .matrix-table th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        .matrix-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .matrix-table tbody tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            position: relative;
+            z-index: 1;
+        }
+
+        .matrix-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .matrix-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mode-cell {
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+        }
+
+        .mode-icon {
+            font-size: 24px;
+            width: 32px;
+            text-align: center;
+        }
+
+        /* Color coding for cells */
+        .cell-advantage {
+            background-color: #d4edda;
+            color: #155724;
+            font-weight: 600;
+        }
+
+        .cell-moderate {
+            background-color: #fff3cd;
+            color: #856404;
+            font-weight: 600;
+        }
+
+        .cell-limitation {
+            background-color: #f8d7da;
+            color: #721c24;
+            font-weight: 600;
+        }
+
+        .cell-neutral {
+            background-color: #f8f9fa;
+            color: #495057;
+        }
+
+        /* Row alternating backgrounds */
+        .matrix-table tbody tr:nth-child(odd) {
+            background-color: #fafbfc;
+        }
+
+        .matrix-table tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        .caption {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            border-radius: 6px;
+        }
+
+        .caption p {
+            color: #2c3e50;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .caption strong {
+            color: #2980b9;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .matrix-table th,
+            .matrix-table td {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+
+            .mode-cell {
+                font-size: 13px;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .mode-icon {
+                font-size: 20px;
+            }
+
+            .legend {
+                gap: 12px;
+            }
+
+            .legend-item {
+                font-size: 11px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .matrix-table tbody tr:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Transport Modes Comparison Matrix</h1>
+            <p>Module 3.1 - Quick Reference Guide for Operations Coordinators</p>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-box advantage"></div>
+                <span><strong>Green</strong> = Advantage/Strength</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box moderate"></div>
+                <span><strong>Yellow</strong> = Moderate/Variable</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box limitation"></div>
+                <span><strong>Red</strong> = Limitation/Weakness</span>
+            </div>
+        </div>
+
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th>Transport Mode</th>
+                    <th>Speed</th>
+                    <th>Cost</th>
+                    <th>Best For</th>
+                    <th>Capacity</th>
+                    <th>Typical Use Cases</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- ROAD -->
+                <tr>
+                    <td class="mode-cell">
+                        <span class="mode-icon">🚛</span>
+                        <span>Road</span>
+                    </td>
+                    <td class="cell-advantage">
+                        <strong>Fast-Moderate</strong><br>
+                        Days-Weeks<br>
+                        (flexible routing)
+                    </td>
+                    <td class="cell-moderate">
+                        <strong>Moderate</strong><br>
+                        Distance-dependent<br>
+                        (fuel, tolls, time)
+                    </td>
+                    <td class="cell-advantage">
+                        Regional shipments<br>
+                        Door-to-door delivery<br>
+                        Flexible scheduling
+                    </td>
+                    <td class="cell-moderate">
+                        <strong>Medium</strong><br>
+                        1-40 vehicles per truck<br>
+                        (single or consolidated)
+                    </td>
+                    <td class="cell-neutral">
+                        • Europe-wide distribution<br>
+                        • Last-mile delivery<br>
+                        • Cross-border (Zurich-Munich)<br>
+                        • Time-sensitive regional
+                    </td>
+                </tr>
+
+                <!-- RAIL -->
+                <tr>
+                    <td class="mode-cell">
+                        <span class="mode-icon">🚂</span>
+                        <span>Rail</span>
+                    </td>
+                    <td class="cell-moderate">
+                        <strong>Moderate</strong><br>
+                        Days-Weeks<br>
+                        (scheduled routes)
+                    </td>
+                    <td class="cell-advantage">
+                        <strong>Cost-Efficient</strong><br>
+                        Lower than road for<br>
+                        bulk/long-distance
+                    </td>
+                    <td class="cell-advantage">
+                        Bulk commodities<br>
+                        Heavy machinery<br>
+                        Long inland routes (500+ km)
+                    </td>
+                    <td class="cell-advantage">
+                        <strong>High</strong><br>
+                        50-100+ tons per railcar<br>
+                        (bulk/heavy loads)
+                    </td>
+                    <td class="cell-neutral">
+                        • Factory-to-port (30+ vehicles)<br>
+                        • Grain/coal shipments<br>
+                        • Basel-Munich bulk transport<br>
+                        • Manufacturer exports
+                    </td>
+                </tr>
+
+                <!-- OCEAN -->
+                <tr>
+                    <td class="mode-cell">
+                        <span class="mode-icon">🚢</span>
+                        <span>Ocean</span>
+                    </td>
+                    <td class="cell-limitation">
+                        <strong>Slowest</strong><br>
+                        Weeks-Months<br>
+                        (long transit times)
+                    </td>
+                    <td class="cell-advantage">
+                        <strong>Most Economical</strong><br>
+                        Lowest cost per unit<br>
+                        (bulk volumes)
+                    </td>
+                    <td class="cell-advantage">
+                        International bulk<br>
+                        Large vehicle fleets (150+)<br>
+                        Non-urgent shipments
+                    </td>
+                    <td class="cell-advantage">
+                        <strong>Highest</strong><br>
+                        Thousands of containers<br>
+                        RoRo for 500+ vehicles
+                    </td>
+                    <td class="cell-neutral">
+                        • Europe-Asia shipping<br>
+                        • Vehicle fleet exports (RoRo)<br>
+                        • Container freight (Hamburg-Shanghai)<br>
+                        • Cost-sensitive bulk
+                    </td>
+                </tr>
+
+                <!-- AIR -->
+                <tr>
+                    <td class="mode-cell">
+                        <span class="mode-icon">✈️</span>
+                        <span>Air</span>
+                    </td>
+                    <td class="cell-advantage">
+                        <strong>Fastest</strong><br>
+                        Hours-Days<br>
+                        (24-72 hrs typical)
+                    </td>
+                    <td class="cell-limitation">
+                        <strong>Most Expensive</strong><br>
+                        Premium pricing<br>
+                        (5-10x ocean cost)
+                    </td>
+                    <td class="cell-advantage">
+                        Urgent/time-critical<br>
+                        High-value cargo<br>
+                        Temperature-sensitive
+                    </td>
+                    <td class="cell-limitation">
+                        <strong>Limited</strong><br>
+                        50kg-8,000kg typical<br>
+                        (weight/volume constrained)
+                    </td>
+                    <td class="cell-neutral">
+                        • Prototype deliveries (Tokyo 48hrs)<br>
+                        • Race car transport (F1 events)<br>
+                        • Pharmaceutical cold chain<br>
+                        • Emergency parts
+                    </td>
+                </tr>
+
+                <!-- MULTIMODAL -->
+                <tr>
+                    <td class="mode-cell">
+                        <span class="mode-icon">🔄</span>
+                        <span>Multimodal</span>
+                    </td>
+                    <td class="cell-moderate">
+                        <strong>Variable</strong><br>
+                        Depends on combination<br>
+                        (ocean+road = weeks)
+                    </td>
+                    <td class="cell-moderate">
+                        <strong>Optimized</strong><br>
+                        Balances modes<br>
+                        (better than air alone)
+                    </td>
+                    <td class="cell-advantage">
+                        No single mode covers route<br>
+                        Cost-speed optimization<br>
+                        Complex routing
+                    </td>
+                    <td class="cell-moderate">
+                        <strong>Variable</strong><br>
+                        Depends on limiting mode<br>
+                        (ocean high, air limited)
+                    </td>
+                    <td class="cell-neutral">
+                        • Inland Switzerland → Port → Asia<br>
+                        • Ocean bulk + rail distribution<br>
+                        • Air urgent + road final delivery<br>
+                        • Basel truck → Hamburg ship
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="caption">
+            <p><strong>📌 Coordination Guidance:</strong> Mode selection matrix helps match customer priorities systematically. <strong>Air</strong> = fastest/most expensive (hours-days, urgent/high-value). <strong>Ocean</strong> = slowest/cheapest (weeks-months, bulk/cost-sensitive). <strong>Road</strong> = flexible (days-weeks, regional door-to-door). <strong>Rail</strong> = bulk efficient (days-weeks, domestic long-distance 500+ km). <strong>Multimodal</strong> = combines strengths (variable timing, no single mode covers route efficiently). Always verify partner capabilities per mode before quoting specific routes to customers.</p>
+        </div>
+    </div>
+</body>
+</html>
